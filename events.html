@@ -1,0 +1,482 @@
+<!-- UNFINISHED **** -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendar - TJ Peer Tutoring</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset and base styles */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Work Sans', sans-serif;
+      background-color: #454545;
+      color: white;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation Bar */
+    .navigation {
+      width: 100%;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navheading {
+      font-size: 24px;
+      font-weight: 700;
+      margin-right: 10vw;
+    }
+
+    .links a {
+      color: #bbb;
+      margin: 0 15px;
+      font-size: 20px;
+    }
+
+    .links a:hover {
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background-color: #6fb385;
+      padding: 40px 0;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 40px;
+      user-select: none;
+    }
+
+    .hero-section h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    /* Calendar Container */
+    .calendar-container {
+      max-width: 960px;
+      margin: 0 auto 60px;
+      padding: 0 15px;
+    }
+
+    /* Calendar Header */
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: white;
+      user-select: none;
+    }
+
+    .calendar-header button {
+      background-color: #4a7d5a;
+      border: none;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .calendar-header button:hover {
+      background-color: #3a6b48;
+    }
+
+    .month-year {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    /* Weekdays Row */
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #e2f0d9;
+      user-select: none;
+    }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 110px;
+      gap: 10px;
+      user-select: none;
+    }
+
+    /* Each day box */
+    .day {
+      background-color: #86b393;
+      border-radius: 12px;
+      padding: 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.25s ease;
+      cursor: default;
+    }
+
+    .day:hover {
+      background-color: #78a77d;
+    }
+
+    .day-number {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 6px;
+      user-select: text;
+    }
+
+    /* Event dot */
+    .event-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #f799b9;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 5px #f799b9;
+      transition: transform 0.2s ease;
+    }
+
+    .event-dot:hover {
+      transform: scale(1.3);
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    /* Modal box */
+    .modal {
+      background-color: #6fb385;
+      border-radius: 12px;
+      padding: 20px 25px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+      color: white;
+      position: relative;
+    }
+
+    .modal h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .modal p {
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    /* Modal close button */
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 28px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      color: #f799b9;
+      transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .calendar-grid {
+        grid-auto-rows: 90px;
+      }
+
+      .calendar-container {
+        max-width: 95vw;
+      }
+
+      .hero-section h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class='navigation'>
+    <p class='navheading'>TJ Peer Tutoring</p>
+    <div class='links'>
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="studyguide.html">Resources</a>
+      <a href="tutors.html">Our Tutors</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1>2025-2026 Academic Year Calendar</h1>
+  </section>
+
+  <!-- Calendar -->
+  <div class="calendar-container" aria-label="Academic Year Calendar">
+    <div class="calendar-header">
+      <button id="prevMonth" aria-label="Previous Month">&#8592; Prev</button>
+      <div class="month-year" id="monthYear" aria-live="polite"></div>
+      <button id="nextMonth" aria-label="Next Month">Next &#8594;</button>
+    </div>
+
+    <div class="calendar-weekdays" aria-hidden="true">
+      <div>Sun</div>
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+      <div>Sat</div>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+
+  <!-- Modal for event details -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    aria-describedby="modalDescription">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close event details">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <p><strong>Date:</strong> <span id="modalDate"></span></p>
+    </div>
+  </div>
+
+  <script>
+    // Hardcoded events array (update here to edit events)
+    const events = [
+      {
+        date: '2025-09-05',
+        title: 'First Day of School',
+        description: 'Welcome back! First day of classes for the 2025-2026 school year.'
+      },
+      {
+        date: '2025-10-15',
+        title: 'Midterm Exams Begin',
+        description: 'Good luck to everyone taking midterms!'
+      },
+      {
+        date: '2025-11-27',
+        title: 'Thanksgiving Break',
+        description: 'School closed for Thanksgiving holidays.'
+      },
+      {
+        date: '2025-12-20',
+        title: 'Winter Break Starts',
+        description: 'Enjoy the holidays! School is out until January.'
+      },
+      {
+        date: '2026-01-12',
+        title: 'Classes Resume',
+        description: 'Welcome back from winter break.'
+      },
+      {
+        date: '2026-05-22',
+        title: 'Final Exams Begin',
+        description: 'Final exams week — study hard!'
+      },
+      {
+        date: '2026-06-05',
+        title: 'Last Day of School',
+        description: 'Congratulations on finishing the school year!'
+      }
+    ];
+
+    const monthYearEl = document.getElementById('monthYear');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const prevMonthBtn = document.getElementById('prevMonth');
+    const nextMonthBtn = document.getElementById('nextMonth');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalDate = document.getElementById('modalDate');
+    const modalCloseBtn = document.getElementById('modalClose');
+
+    let currentYear, currentMonth;
+
+    function initCalendar() {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      renderCalendar(currentYear, currentMonth);
+    }
+
+    function renderCalendar(year, month) {
+      // Set header text
+      const date = new Date(year, month);
+      monthYearEl.textContent = date.toLocaleString('default', {month: 'long', year: 'numeric'});
+
+      // Clear previous days
+      calendarGrid.innerHTML = '';
+
+      // Get first day of month
+      const firstDay = new Date(year, month, 1);
+      const startingDay = firstDay.getDay();
+
+      // Get total days in month
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // Fill in blank slots before first day
+      for (let i = 0; i < startingDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.classList.add('day');
+        emptyCell.style.backgroundColor = '#719671'; // slightly darker to differentiate blanks
+        calendarGrid.appendChild(emptyCell);
+      }
+
+      // Add days of month
+      for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+        const dayCell = document.createElement('div');
+        dayCell.classList.add('day');
+
+        // Day number text
+        const dayNumber = document.createElement('div');
+        dayNumber.classList.add('day-number');
+        dayNumber.textContent = dayNum;
+        dayCell.appendChild(dayNumber);
+
+        // Check if day has event(s)
+        const isoDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        const dayEvents = events.filter(ev => ev.date === isoDate);
+
+        if (dayEvents.length > 0) {
+          // Add event dot
+          const eventDot = document.createElement('div');
+          eventDot.classList.add('event-dot');
+          eventDot.tabIndex = 0; // make focusable for accessibility
+          eventDot.setAttribute('role', 'button');
+          eventDot.setAttribute('aria-label', `${dayEvents.length} event(s) on ${isoDate}. Click for details.`);
+
+          // On click or Enter key, open modal with event info
+          eventDot.addEventListener('click', () => openModal(dayEvents, isoDate));
+          eventDot.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModal(dayEvents, isoDate);
+            }
+          });
+
+          dayCell.appendChild(eventDot);
+        }
+
+        calendarGrid.appendChild(dayCell);
+      }
+    }
+
+    function openModal(dayEvents, date) {
+      // If multiple events on same day, concatenate details
+      if (dayEvents.length === 1) {
+        modalTitle.textContent = dayEvents[0].title;
+        modalDescription.textContent = dayEvents[0].description;
+      } else {
+        modalTitle.textContent = `Events on ${date}`;
+        modalDescription.textContent = dayEvents.map(ev => `• ${ev.title}\n${ev.description}`).join('\n\n');
+      }
+      modalDate.textContent = new Date(date).toLocaleDateString();
+
+      modalOverlay.style.display
+      modalOverlay.style.display = 'flex';
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.style.display = 'none';
+    }
+
+    prevMonthBtn.addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar(currentYear, currentMonth);
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar(currentYear, currentMonth);
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    // Also close modal if click outside modal content
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // Close modal on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
+        closeModal();
+      }
+    });
+
+    // Initialize calendar on page load
+    initCalendar();
+  </script>
+
+</body>
+
+</html>

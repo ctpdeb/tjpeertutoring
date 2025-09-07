@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang='en'>
+
+<head>
+	<meta charset='UTF-8' />
+	<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel='stylesheet' type='text/css' href='css/index.css'>
+	<link rel='stylesheet' type='text/css'
+		href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css'>
+	<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
+	<link rel='icon' href='images/favicon.ico'>
+	<title>TJ Peer Tutoring</title>
+
+	<!-- *******************************INTERNAL JAVASCRIPT!********************************** -->
+	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js" type="text/javascript"></script>
+	<script src="js/caroufredsel.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		$(document).ready(function () {
+
+			// Using custom configuration
+			$(#carousel).carouFredSel({
+				items: 2,
+				direction: "up",
+				scroll: {
+					items: 1,
+					easing: "elastic",
+					duration: 1000,
+					pauseOnHover: true
+				}
+			});
+		});
+	</script>
+
+	<!-- *******************************INTERNAL STYLESHEET!********************************** -->
+	<style>
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0px;
+			background-color: #454545;
+			font-family: 'Work Sans'
+		}
+
+		.hero {
+			width: 100vw;
+			height: 1000px;
+			background: linear-gradient(rgba(174, 239, 242, 0.8), rgba(89, 146, 227, 0.8)), url('/images/chalkboard.jpg');
+			background-repeat: no-repeat;
+			background-size: cover;
+			background-position: center;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-direction: column;
+		}
+
+		.navigation {
+			width: 100%;
+			height: 60px;
+			font-weight: 700;
+			background-color: rgba(0, 0, 0, 0.6);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #fff;
+			position: sticky;
+			top: 0;
+			z-index: 10;
+
+			/*width: 100vw;
+			height: 60px;
+			background-color: rgba(0, 0, 0, 0.6);
+			background-position: center;
+			background-size: cover;
+			padding-top: 20px;
+			padding-left: 50px;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			color: #fff;
+			position: sticky;
+			top: 0;*/
+		}
+
+		.center-content {
+			max-width: 70vw;
+			width: 1200px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+		}
+
+		.hidden {
+			opacity: 0;
+			width: 0px;
+			height: 150px;
+		}
+
+		.btn {
+			width: 150px;
+			font-size: 24px;
+			margin: 0 auto;
+			padding-left: 23px;
+			padding-right: 23px;
+			padding-top: 13px;
+			padding-bottom: 13px;
+			border-radius: 5px;
+			border-width: 2px;
+			border-style: solid;
+			letter-spacing: 1.2px;
+			line-height: 14.4px;
+			font-weight: 400;
+			text-decoration: none;
+			border-color: #fff;
+			color: #fff;
+		}
+
+		.btn:hover {
+			color: rgb(89, 124, 227);
+			background-color: rgba(255, 255, 255, 0.6);
+		}
+
+		.title {
+			margin-bottom: 0px;
+			color: #fff;
+			font-size: 60px;
+		}
+
+		.subtitle {
+			margin-top: 20px;
+			color: #fff;
+			font-size: 30px;
+		}
+
+		.forms {
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #6f92f2;
+		}
+
+		.benefits {
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #6878e3;
+		}
+
+		.testimonials {
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #93cced;
+		}
+
+		.faq {
+			width: 100vw;
+			height: 65vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #6eaae6;
+		}
+
+		.contact {
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #454545;
+		}
+
+		.footer {
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			background: #adb1c9;
+		}
+
+		.white {
+			color: #fff;
+		}
+
+		.heading {
+			font-size: 40px;
+			font-weight: 700;
+		}
+
+		.btngrid {
+			width: 100vw;
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 20px;
+			align-items: center;
+		}
+
+		.btndark {
+			color: #fff;
+			background-color: #6f8ef2;
+			border-radius: 7px;
+			text-align: center;
+			align-items: center;
+			justify-content: center;
+			display: flex;
+			height: 50px;
+			width: 250px;
+			margin: 15px;
+		}
+
+		.btndark:hover {
+			color: #fff;
+			border-color: #fff;
+		}
+
+		.row {
+			display: flex;
+			margin-bottom: 20px;
+		}
+
+		.segments {
+			display: flex;
+			flex-direction: row;
+			margin-bottom: 50px;
+		}
+
+		.segment {
+			flex-direction: column;
+			width: 20vw;
+			margin-left: 20px;
+			margin-right: 20px;
+			text-align: center;
+		}
+
+		.segment i {
+			font-size: 70px;
+		}
+
+		.segment b {
+			font-size: 24px;
+		}
+
+		.segment p {
+			font-size: 20px;
+		}
+
+		.testimonials div {
+			width: 70vw;
+			margin-bottom: 10px;
+		}
+
+		.testimonials .lastdivinthing {
+			margin-bottom: 40px;
+		}
+
+		.testimonials div p {
+			font-size: 18px;
+		}
+
+		.testimonials div h3 {
+			font-size: 24px;
+			margin-top: 10px;
+		}
+
+		/*	.threesplit:after {  for testimonial section, work on it later
+		    content:"";
+		    display:table;
+		    clear:both;
+		    width:100%;
+		    height: 300px;
+		}
+		.circle {
+            width: 33.33%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #FF8D33;
+    */
+		}
+
+		.faq div {
+			width: 70vw;
+			margin-bottom: 40px;
+			margin-left: 15%;
+			margin-right: 15%;
+		}
+
+		.faq div p {
+			font-size: 18px;
+			margin-bottom: 30px;
+			margin-left: 15%;
+			margin-right: 15%;
+		}
+
+		.faq div b {
+			font-size: 24px;
+			display: inline-block;
+			margin-left: 15%;
+			margin-right: 15%;
+		}
+
+		.team div {
+			width: 70vw;
+			margin-bottom: 40px;
+		}
+
+		.team div p {
+			font-size: 18px;
+			margin-bottom: 30px;
+		}
+
+		.team div b {
+			font-size: 24px;
+		}
+
+		.footer p {
+			font-size: 18px;
+		}
+
+		.socials {
+			margin-bottom: 0px;
+		}
+
+		.socials i {
+			font-size: 30px;
+			margin-left: 15px;
+			margin-right: 15px;
+		}
+
+		.socials a {
+			color: #5771c9;
+		}
+
+		.navheading {
+			font-size: 24px;
+			font-weight: 700;
+			margin-right: 10vw;
+		}
+
+		.links a {
+			color: #bbb;
+			margin-right: 30px;
+			text-decoration: none;
+			font-size: 20px;
+		}
+
+		.links a:hover {
+			color: #fff;
+		}
+
+		.links a:first-child {
+			margin-left: 0px;
+		}
+
+		.links a:last-child {
+			margin-right: 0px;
+		}
+
+		@media(max-width: 1080px) {
+			.row {
+				flex-direction: column;
+				margin: 0px;
+			}
+
+			.segments {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.segment {
+				width: 70vw;
+			}
+
+			.navheading {
+				display: none;
+			}
+
+			.links {
+				display: none;
+			}
+		}
+
+		.developer {
+			margin-bottom: 5px;
+		}
+
+		.csgoats {
+			margin-bottom: 25px;
+			font-size: 10px;
+		}
+
+		.subheading-slider {
+			position: relative;
+			margin-bottom: 75px;
+		}
+
+		.subheading-slider:before {
+			content: "";
+			position: absolute;
+			top: 100%;
+			left: 52%;
+			margin-left: -5%;
+			width: 6%;
+			height: 4.5px;
+			background-color: grey;
+			z-index: 1;
+			-webkit-transition: 0.3s ease;
+			-moz-transition: 0.3s ease;
+			-ms-transition: 0.3s ease;
+			-o-transition: 0.3s ease;
+			transition: 0.3s ease;
+		}
+
+		.subheading-slider:hover:before {
+			width: 24%;
+			margin-left: -136px;
+		}
+
+		.subheading-slider:after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			left: 52%;
+			margin-left: -13.5%;
+			width: 24%;
+			height: 4.5px;
+			background-color: #e1e1e1;
+		}
+
+		.carousel-wrapper {
+			overflow: hidden;
+			width: 100vw;
+		}
+
+		.carousel-wrapper* {
+			box-sizing: border-box;
+		}
+
+		.carousel {
+			transform-style: preserve-3d;
+		}
+
+		.carousel-photo {
+			width: 100%;
+			opacity: 0;
+			position: absolute;
+			top: 0;
+			margin: auto;
+			z-index: 100;
+			padding: 1rem 4rem;
+			transition: transform .5s, opacity .5s, z-index .5s;
+		}
+
+		.carousel__photo.initial,
+		.carousel__photo.active {
+			opacity: 1;
+			position: relative;
+			z-index: 900;
+		}
+
+		.contact-card {
+			background-color: #5581c9;
+			color: white;
+			padding: 20px;
+			margin: 40px auto 0;
+			max-width: 600px;
+			border-radius: 10px;
+			text-align: center;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+		}
+
+		.contact-card h3 {
+			margin-bottom: 10px;
+			font-size: 24px;
+		}
+
+		.contact-card a {
+			color: white;
+			font-weight: bold;
+			text-decoration: underline;
+		}
+
+		.contact-card a:hover {
+			color: #a1b6f0;
+		}
+	</style>
+</head>
+
+<!-- ************************************BODY********************************** -->
+
+<body>
+
+	<!-- Navigation header -->
+	<div class='navigation'>
+		<p class='navheading'>TJ Peer Tutoring</p>
+		<div class='links'>
+			<a href="index.html">Home</a>
+			<a href='team'>Team</a>
+			<a href="signup.html">Sign Up</a>
+			<a href="studyguide.html">Resources</a>
+			<a href="tutors.html">Our Tutors</a>
+			<!--<a href="events.html">Calendar</a>, unfinished -->
+			<a href='#faq'>FAQ</a>
+		</div>
+	</div>
+
+	<!-- TJ Peer Tutoring Introduction Section -->
+	<div class='hero'>
+		<div class='center-content'>
+			<div class="subheading-slider">
+				<h1 class='title' style="padding-top:300px;">TJ Peer Tutoring</h1>
+				<p class='subtitle'>Need one-time help for a test? Want weekly help to improve your grades? Know a subject well
+					and need service hours?</p>
+			</div>
+			<a class='btn' href='signup.html'>Sign Up</a>
+		</div>
+		<div class='hidden'>
+		</div>
+	</div>
+
+	<!-- Benefit Section -->
+	<div class='benefits white' id='benefits'>
+		<p class='heading'>BENEFITS</p>
+		<div class='segments'>
+			<div class='segment'>
+				<p><i class='fa fa-book'></i></p>
+				<b>Knowledgeable Tutors</b>
+				<p>We match students with smart tutors who have succeeded in the classes they tutor in. If, once matched, you
+					have an issue with your tutor, we can always re-match. Just email us to let us know.</p>
+			</div>
+			<div class='segment'>
+				<p><i class='fa fa-clock-o'></i></p>
+				<b>Service Hours</b>
+				<p>Tutoring with TJPT is free, and tutors are compensated for their help with service hours. This allows
+					students to get the help they need, while providing tutors with incentive to tutor frequently. Tutors give
+					their students' contact information over X2VOL, and tutees verify hours.</p>
+			</div>
+			<div class='segment'>
+				<p><i class='fa fa-users'></i></p>
+				<b>Immediate, Flexible Help</b>
+				<p>Tutors are matched to students based on schedule, class, and frequency of tutoring. We carefully pair to
+					ensure all students' needs are met, and offer a variety of options including tutoring over video chat and
+					message. Eighth period groups are also available for some subjects.</p>
+			</div>
+		</div>
+	</div>
+
+
+	<img class="carousel_photo" src="images/tutor.jpg" style="width:100vw; vertical-align: bottom;" />
+
+	<!-- Testimonial section -->
+	<div class='testimonials white' id='testimonials'>
+		<p class='heading'>TESTIMONIALS</p>
+		<div>
+			<h3>By the Numbers:</h3>
+			<p>Over 350 different students involved</p>
+			<p>Over 20% of the TJ student body helped</p>
+			<p>Over 100 repeat sign-ups with a significant portion as tutors in one subject and tutees in another</p>
+		</div>
+		<!--	<div class="threesplit">
+		    <div class="circle one">
+		        
+		    </div>
+		    <div class="circle two">
+		        
+		    </div>
+		    <div class="circle three">
+		        
+		    </div>
+		</div> -->
+		<div>
+			<h3>From Tutees:</h3>
+			<div class='quote'>
+				<p class='testimonial'>"My friends all want the link to sign up since I'm no longer failing physics :')"</p>
+			</div>
+			<div class='quote'>
+				<p class='testimonial'>"I’ve used TJ Peer Tutoring specifically for physics, and it has honestly helped me so
+					much. From working through web assign with me to helping me understand concepts and examples from class, my
+					tutor has been great. I am so glad that Peer Tutoring exists and I would urge anybody struggling in a class to
+					sign up!"</p>
+			</div>
+			<div class='quote'>
+				<p class='testimonial'>"I think Peer Tutoring is an awesome idea because who better to teach you a subject than
+					someone your age who has been through the exact same course and understands the struggles of your situation.
+					Personally, physics was a class unlike anything i taken before; i struggled tremendously and felt more or less
+					hopeless, with nobody I could really turn to. Being part of the Peer Tutoring program definitely helped. My
+					tutor explained the way to approach problems that I previously had no idea how to even start, and I have since
+					grown a bit more confident in the subject and my success in the class has gone up as well."</p>
+			</div>
+		</div>
+		<div class='lastdivinthing'>
+			<h3>From Tutors:</h3>
+			<div class='quote'>
+				<p class='testimonial'>"Tutoring is the best way to study for people who don't like studying; if your tutee asks
+					you something you don't know, you look it up, and suddenly the time-value of your work is doubled because
+					you're helping another person! Also it just kinda feels nice helping someone appreciate a subject you like.
+					Service hours too! Incredible value!"</p>
+			</div>
+			<div class='quote'>
+				<p class='testimonial'>"TJ Peer Tutoring has helped me not only have fun teaching concepts to students, but also
+					in renewing my own knowledge, and helping the community through the whole process"</p>
+			</div>
+			<div class='quote'>
+				<p class='testimonial'>"This is a great opportunity to help fellow students learn a subject that you enjoy. In
+					fact, it is often said that teaching is the true test of whether you fully understand something. When someone
+					asks you a question, if you are unable to answer, then it is likely that you do not truly understand the
+					topic. No need to fret though! You simply have to review your misunderstandings and then teach it to your
+					tutee. There are few experiences as rewarding as tutoring someone and seeing them expand their knowledge in a
+					subject you love."</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- FAQ section -->
+	<div class='faq white' id='faq'>
+		<p class='heading'>FAQ</p>
+		<div>
+			<b>How often will tutors be expected to tutor?</b>
+			<p>After we pair tutors/tutees, it will be up to the tutor and tutee to communicate amongst themselves to find
+				times when they are both available to meet. This can be during lunch, JLC, 8th period, online through FB
+				chat/google hangout, etc. We have found that tutees mostly just want a session right before an upcoming
+				assessment. In cases where tutors are not able to meet when their tutee wants help, we’ve been able to find
+				another tutor to help out.</p>
+			<b>Where does tutoring take place?</b>
+			<p>Can take place anywhere that tutor/tutee pair agree on. This can be in school or online outside of school. We
+				will also sometimes have “walk-in sessions” where tutors and tutees can meet in once place in the school during
+				lunch, JLC, or 8th period to have tutoring sessions.</p>
+			<b>How do I claim hours if I am a tutor?</b>
+			<p>If you are a tutor claiming your hours on x2VOL, you should list the tutee's email for Activity Contact. That
+				will send an email to your tutee, and then he/she can confirm that you tutored for the length of time you
+				indicated.</p>
+			<b>What do I do if I tutored someone and it isn’t an official Peer Tutoring pair?</b>
+			<p>GREAT. This is the type of environment we are trying to foster. You can claim hours on x2VOL if both the tutor
+				and tutee are under any one of the Peer Tutoring programs and the hours are mutually agreed between the tutor
+				and tutee.</p>
+
+			<div class="contact-card">
+				<h3>Still have questions?</h3>
+				<p>Reach out to us at <a href="mailto:tjpeertutoring@gmail.com">tjpeertutoring@gmail.com</a></p>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer section -->
+	<div class='footer' id='footer'>
+		<p>©TJ Peer Tutoring. All Rights Reserved.</p>
+		<div class='socials'>
+			<a href='https://www.facebook.com/groups/727025094099743/' target='_blank'><i class='fa fa-facebook'></i></a>
+			<a href='https://twitter.com/tjsga' target='_blank'><i class='fa fa-twitter'></i></a>
+			<a href='https://www.instagram.com/tjpeertutoring/' target='_blank'><i class='fa fa-instagram'></i></a>
+		</div>
+		<p class='developer'>Developed by Anubis Watal</p>
+		<p class='csgoats'>Maintained and Modified by the TJPT Leadership Team</p>
+	</div>
+</body>
+
+</html>

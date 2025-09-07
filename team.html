@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team - TJ Peer Tutoring</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet (optional if using separate file) -->
+  <link rel="stylesheet" type="text/css" href="css/index.css" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: #454545;
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    .navigation {
+      width: 100%;
+      height: 60px;
+      font-weight: 700;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navheading {
+      font-size: 24px;
+      font-weight: 700;
+      margin-right: 10vw;
+    }
+
+    .links a {
+      color: #bbb;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 20px;
+    }
+
+    .links a:hover {
+      color: #fff;
+    }
+
+    .team-section {
+      width: 100%;
+      background: #a8c1ff;
+      text-align: center;
+      padding: 60px 0;
+      color: white;
+    }
+
+    .heading {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 24px;
+      margin-top: 15px;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .member-card {
+      background-color: #6f8ef2;
+      border-radius: 10px;
+      margin: 25px;
+      padding: 20px;
+      width: 250px;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .member-name {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .member-role {
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    .member-photo {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 20%;
+      margin: 10px 0;
+      border: 4px solid white;
+    }
+
+    @media (max-width: 768px) {
+
+      .navheading,
+      .links {
+        display: none;
+      }
+
+      .member-card {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class='navigation'>
+    <p class='navheading'>TJ Peer Tutoring</p>
+    <div class='links'>
+      <a href="index.html">Home</a>
+      <a href='team'>Team</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="studyguide.html">Resources</a>
+      <a href="tutors.html">Our Tutors</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+  </div>
+
+  <!-- Team Section -->
+  <div class="team-section">
+    <p class="heading">MEET THE TEAM</p>
+    <p class="subtitle">The people behind TJ Peer Tutoring</p>
+
+    <div class="team-grid">
+      <!-- Co-Directors -->
+      <div class="member-card">
+        <p class="member-name">Angela Yan</p>
+        <img src="images/angela.jpg" alt="Angela Yan" class="member-photo" />
+        <p class="member-role">Co-Director</p>
+      </div>
+
+      <div class="member-card">
+        <p class="member-name">Christine Qiao</p>
+        <img src="images/christine.jpg" alt="Christine Qiao" class="member-photo" />
+        <p class="member-role">Co-Director</p>
+      </div>
+      <!-- Subject Coords -->
+      <div class="member-card">
+        <p class="member-name">Avishi Anurag</p>
+        <img src="images/avishi.jpg" alt="Avishi Anurag" class="member-photo" />
+        <p class="member-role">Subject Coordinator</p>
+      </div>
+
+      <div class="member-card">
+        <p class="member-name">Isabella Pikner</p>
+        <img src="images/isabella.jpg" alt="Isabella Pikner" class="member-photo" />
+        <p class="member-role">Subject Coordinator</p>
+      </div>
+      <!-- Webmaster/Publicist -->
+      <div class="member-card">
+        <p class="member-name">Deborah Torrico-Pardo</p>
+        <img src="images/deborah.jpg" alt="Deborah Torrico-Pardo" class="member-photo" />
+        <p class="member-role">Webmaster/Publicist</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
